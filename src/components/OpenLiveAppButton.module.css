@@ -1,0 +1,20 @@
+.button,
+.inProgress {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.button {
+  padding: 0 20px;
+  color: var(--button-text);
+  text-decoration: none;
+  background: var(--button);
+  border-radius: 8px;
+}
+
+.inProgress {
+  color: var(--text-soft);
+}

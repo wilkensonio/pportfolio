@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# pportfolio
 
-## Getting Started
+Personal portfolio site built with [Next.js](https://nextjs.org) (App Router), React and TypeScript. The site itself contains no copy: all text (bio, projects, resume) lives in the sibling repo [`pportfolio-content`](../pportfolio-content) as YAML files.
 
-First, run the development server:
+## Pages
+
+- `/` — hero, project cards and project details
+- `/resume` — printable resume (with a print button)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | Purpose                    |
+| --------------- | -------------------------- |
+| `npm run dev`   | Start the dev server       |
+| `npm run build` | Production build           |
+| `npm start`     | Serve the production build |
+| `npm run lint`  | Run ESLint                 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content
 
-## Learn More
+Content is loaded by [`src/lib/content.ts`](src/lib/content.ts), which reads `site.yml`, `projects.yml` and `resume.yml` in one of two ways:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Local dev (default):** from the sibling folder `../pportfolio-content`. Clone both repos side by side:
+   ```
+   pportfolio/
+   pportfolio-content/
+   ```
+2. **Remote:** if `CONTENT_BASE_URL` is set, files are fetched over HTTP and revalidated at most every 5 minutes, so content edits go live without a redeploy.
+   ```
+   CONTENT_BASE_URL=https://raw.githubusercontent.com/<user>/pportfolio-content/main
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create `.env.local` (git-ignored):
 
-## Deploy on Vercel
+| Variable               | Description                                                  |
+| ---------------------- | ------------------------------------------------------------ |
+| `CONTENT_BASE_URL`     | Optional. Base URL of the raw content repo (see above).      |
+| `NEXT_PUBLIC_DEMO_URL` | URL of the live demo app, e.g. `http://localhost:3001`.      |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/          routes, layout, global styles (/, /resume)
+  components/   UI components with CSS modules
+  lib/          content loader
+  types/        TypeScript types for site, project and resume data
+public/         static assets (project screenshots)
+```
+
+## Related
+
+- [`pportfolio-content`](../pportfolio-content) — the YAML content this site renders

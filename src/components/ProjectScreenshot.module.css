@@ -1,0 +1,19 @@
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: var(--screenshot-bg);
+  border-radius: 10px;
+}
+
+.frame img {
+  object-fit: cover;
+}
+
+.placeholder {
+  font-size: 14px;
+  color: var(--text-soft);
+}

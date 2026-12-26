@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.name {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.links {
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.item {
+  text-decoration: none;
+}
+
+.item + .item::before {
+  content: "·";
+  margin: 0 0.5em;
+}
+
+a.item:hover {
+  color: var(--text);
+}

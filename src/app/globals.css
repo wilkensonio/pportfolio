@@ -1,0 +1,40 @@
+:root {
+  --bg: #121212;
+  --card: #1e1e1e;
+  --text: #ededed;
+  --text-soft: #ababab;
+  --border: #333333;
+  --screenshot-bg: #262626;
+  --selected: #b4c4dd;
+  --button: linear-gradient(180deg, #f3f6fb 0%, #d5dcea 100%);
+  --button-text: #0f1420;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--selected);
+  outline-offset: 2px;
+}

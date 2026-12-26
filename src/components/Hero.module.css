@@ -1,0 +1,24 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 0 8px;
+}
+
+.headline {
+  max-width: 800px;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 52px;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 599px) {
+  .headline {
+    font-size: 36px;
+  }
+}
